@@ -42,7 +42,8 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         modelBuilder.Entity<Team>()
             .HasOne(t => t.SecondaryKitColor)
             .WithMany()
-            .HasForeignKey(t => t.SecondaryKitColorId);
+            .HasForeignKey(t => t.SecondaryKitColorId)
+            .OnDelete(DeleteBehavior.NoAction);
 
         modelBuilder.Entity<Player>()
             .HasOne(p => p.Team)
@@ -62,12 +63,14 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
         modelBuilder.Entity<Game>()
             .HasOne(g => g.AwayTeam)
             .WithMany(t => t.AwayGames)
-            .HasForeignKey(g => g.AwayTeamId);
+            .HasForeignKey(g => g.AwayTeamId)
+            .OnDelete(DeleteBehavior.NoAction);
 
         modelBuilder.Entity<PlayerStatistic>()
             .HasOne(ps => ps.Game)
             .WithMany(g => g.PlayerStatistics)
-            .HasForeignKey(ps => ps.GameId);
+            .HasForeignKey(ps => ps.GameId)
+            .OnDelete(DeleteBehavior.NoAction);
 
         modelBuilder.Entity<PlayerStatistic>()
             .HasOne(ps => ps.Player)
