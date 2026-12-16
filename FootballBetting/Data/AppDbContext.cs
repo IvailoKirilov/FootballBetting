@@ -3,16 +3,16 @@ using Microsoft.EntityFrameworkCore;
 
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
-    public DbSet<Country> Countries;
-    public DbSet<Town> Towns;
-    public DbSet<Color> Colors;
-    public DbSet<Team> Teams;
-    public DbSet<Position> Positions;
-    public DbSet<Player> Players;
-    public DbSet<PlayerStatistic> PlayerStatistics;
-    public DbSet<Game> Games;
-    public DbSet<Bet> Bets;
-    public DbSet<User> Users;
+    public DbSet<Country> Countries { get; }
+    public DbSet<Town> Towns { get; }
+    public DbSet<Color> Colors { get; }
+    public DbSet<Team> Teams { get; }
+    public DbSet<Position> Positions { get; }
+    public DbSet<Player> Players { get; }
+    public DbSet<PlayerStatistic> PlayerStatistics { get; }
+    public DbSet<Game> Games { get; }
+    public DbSet<Bet> Bets { get; }
+    public DbSet<User> Users { get; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     {
